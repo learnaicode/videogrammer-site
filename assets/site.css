@@ -288,7 +288,7 @@ body[data-page=home] .btn.solid{background:#2d58e8;border-color:#2d58e8;color:#f
 footer.foot .wrap{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}
 @media (max-width:900px){footer.foot .wrap{grid-template-columns:1fr 1fr}footer.foot .wrap>div:first-child{grid-column:1/-1}}
 @media (max-width:760px){.wa{display:none}}
-.hgrid{grid-template-columns:1.25fr 1fr}
+@media (min-width:981px){.hgrid{grid-template-columns:1.25fr 1fr}}
 section.hero.home h1{font-size:clamp(44px,5.6vw,88px)}
 .evid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-bottom:22px;align-items:start}
 @media (max-width:860px){.evid{grid-template-columns:1fr}}
@@ -397,3 +397,71 @@ section.hero.inner .wrap::before,section.hero.home .hgrid>div:first-child::befor
 section.hero.home .hgrid>div:first-child::before{width:auto;right:-34px}
 @keyframes plate{0%,55%{opacity:.94}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){section.hero.inner .wrap::before,section.hero.home .hgrid>div:first-child::before{animation:none;opacity:0}}
+
+/* design review round 3 (Apple HIG, 2 Dec 2026) */
+/* text floor: no label under 12px */
+.st,.tag,.film .tx .slate,.label b,.flow span,.wa,.demo .pick .k,.out th,.step .early,.ainote{font-size:12px;letter-spacing:.1em}
+/* nav never wraps; menu takes over before it would */
+nav.main a,.tog,.brand{white-space:nowrap}
+@media (max-width:1100px){nav.main{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(5,7,12,.97);padding:12px 24px 20px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}nav.main a{padding:12px 0;font-size:13px}nav.main a.cta{text-align:center;margin:8px 0 0}#burger{display:block}.tog{display:none}}
+/* reduce motion: no blur-in, no sliding rows */
+@media (prefers-reduced-motion:reduce){main,.out tr{animation:none}}
+
+/* round 4 (2 Dec 2026): gradient headline words, the 3D brought back, hero film reel */
+body{--g:linear-gradient(100deg,#8fb0ff 0%,#3d6bff 48%,#9b6bff 100%)}
+body[data-page="films"],body[data-page="film"]{--g:linear-gradient(100deg,#ffc04d 0%,#ff7a2f 50%,#ff4f6d 100%)}
+body[data-page="school"]{--g:linear-gradient(100deg,#ff9bd0 0%,#ff4fa3 50%,#b45bff 100%)}
+body[data-page="studio"]{--g:linear-gradient(100deg,#b8f56b 0%,#35e08a 50%,#22c9d6 100%)}
+body[data-page="process"]{--g:linear-gradient(100deg,#f7e6b0 0%,#d9b56a 50%,#c2843e 100%)}
+body[data-page="research"]{--g:linear-gradient(100deg,#ffe27a 0%,#ffb020 50%,#ff7a2f 100%)}
+body[data-page="vai"],body[data-page="privacy"]{--g:linear-gradient(100deg,#e6ecff 0%,#a9bdff 45%,#7d8cff 100%)}
+h1 em,h2 em{background:var(--g);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:gshift 9s ease-in-out infinite alternate;filter:drop-shadow(0 2px 14px rgba(5,7,12,.85))}
+@keyframes gshift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){h1 em,h2 em{animation:none}}
+body.calm h1 em,body.calm h2 em{animation:none}
+
+/* the 3D world stays visible: lighter veil, text carries its own shadow */
+.veil{background:radial-gradient(ellipse at 50% 40%,transparent 25%,rgba(5,7,12,.6) 100%)}
+main p,main .lead,main li,main h1,main h2,main h3,main h4,main .slate,main .cap{text-shadow:0 1px 3px rgba(5,7,12,.9),0 0 22px rgba(5,7,12,.85)}
+
+/* hero film reel */
+.heroreel{position:relative}
+.reelhead{display:flex;align-items:center;gap:10px;font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.reelhead .live{width:8px;height:8px;border-radius:50%;background:#ff4f6d;box-shadow:0 0 12px #ff4f6d;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.screen{position:relative;padding:1px;background:var(--g);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 40px 90px -30px rgba(0,0,0,.95),0 0 70px -20px rgba(61,107,255,.55)}
+.screen .player{border:0}
+.screen .player::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,7,12,.88) 100%);pointer-events:none}
+.player .ov{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;text-align:left;display:flex;flex-direction:column;gap:2px}
+.player .ov b{font:900 clamp(22px,2.6vw,34px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;color:#fff}
+.player .ov small{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cfd5e2}
+.player .pl{z-index:1;width:84px;height:84px;font-size:26px;background:rgba(5,7,12,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 10px rgba(255,255,255,.07)}
+.heroreel .cap{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.reelhead .live{animation:none}}
+
+/* phones and narrow tablets: headline, then the film, then the words */
+@media (max-width:980px){
+  section.hero.home{min-height:auto;padding:96px 0 56px}
+  section.hero.home .hgrid{gap:0}
+  section.hero.home .hgrid>div:first-child{display:contents}
+  section.hero.home .hgrid>div:first-child>.slate{order:1}
+  section.hero.home .hgrid>div:first-child>h1{order:2;margin-bottom:22px}
+  section.hero.home .heroreel{order:3;margin:0 0 26px}
+  section.hero.home .hgrid>div:first-child>.lead{order:4}
+  section.hero.home .hgrid>div:first-child>.btns{order:5}
+  section.hero.home .hgrid>div:first-child>.note{order:6}
+}
+@media (max-width:640px){
+  section.hero.home .heroreel{margin-left:-24px;margin-right:-24px}
+  section.hero.home .reelhead,section.hero.home .heroreel .cap{padding:0 24px}
+  .player .pl{width:64px;height:64px;font-size:20px}
+  .player .ov{left:14px;bottom:10px}
+  .btns{flex-direction:column;align-items:stretch}.btns .btn{justify-content:center}
+}
+main h1 em,main h2 em{text-shadow:none}
+/* hero words never wait for scripts or the 3D: they fade in on their own */
+section.hero .rv{opacity:1;transform:none;filter:none;transition:none;animation:heroin .7s ease both}
+section.hero .rv:nth-child(2){animation-delay:.08s}section.hero .rv:nth-child(3){animation-delay:.16s}section.hero .rv:nth-child(4){animation-delay:.24s}
+@keyframes heroin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.hero .rv{animation:none}}

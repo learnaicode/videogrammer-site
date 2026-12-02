@@ -19,7 +19,7 @@ document.body.append(foot);
 const wa=document.createElement('a');wa.className='wa';wa.href='https://wa.me/16504437662';wa.textContent='WhatsApp';wa.rel='noopener';document.body.append(wa);
 if(!document.getElementById('hud')){const h=document.createElement('div');h.id='hud';h.innerHTML='<div class="a">ENTERING</div><div class="b">Your film</div>';document.body.append(h);}
 const wc=document.getElementById('world'),vl=document.querySelector('.veil');
-const dim=()=>{head.classList.toggle('solid',scrollY>40);const k=Math.min(1,scrollY/(innerHeight*0.7));if(wc)wc.style.opacity=String((here==='home'?0.55:1)-k*(here==='home'?0.3:0.62));if(vl)vl.style.opacity=String(0.6+k*0.4);};
+const dim=()=>{head.classList.toggle('solid',scrollY>40);const k=Math.min(1,scrollY/(innerHeight*0.7));if(wc)wc.style.opacity=String(1-k*0.35);if(vl)vl.style.opacity=String(0.55+k*0.35);};
 addEventListener('scroll',dim,{passive:true});dim();
 document.getElementById('burger').onclick=e=>{const n=document.getElementById('mainnav');n.classList.toggle('open');e.target.setAttribute('aria-expanded',n.classList.contains('open'));};
 const mt=document.getElementById('motionTog');const setT=()=>{const on=!document.body.classList.contains('calm');mt.textContent=on?'Motion on':'Motion off';mt.setAttribute('aria-pressed',on);};
@@ -31,7 +31,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
   e.preventDefault();const h=document.getElementById('hud');if(h){h.querySelector('.a').textContent='TRAVELLING TO';h.querySelector('.b').textContent=NAMES[file];h.classList.add('on');}
   window.WORLD_KICK&&window.WORLD_KICK(1.6);document.body.classList.add('leaving');setTimeout(()=>location.href=href,620);});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');else io.observe(el);});
 window.esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* the 25 steps map, wherever a page has #stepsMap */
 const sm=document.getElementById('stepsMap');
