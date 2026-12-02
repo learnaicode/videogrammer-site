@@ -199,7 +199,7 @@ body.calm main{animation:none}
 .pbar a i{width:9px;height:9px;border-radius:50%;border:1px solid #d9b56a}
 .pbar a b{color:var(--dim);font-weight:500}
 .pbar a.on{color:#f3dca2}.pbar a.on i{background:#d9b56a;box-shadow:0 0 10px #d9b56a}
-.svc{list-style:none;margin-top:12px}.svc li{padding:9px 0;border-bottom:1px solid var(--line);color:#dfe4ee}.svc li::before{content:'— ';color:var(--accent)}
+.svc{list-style:none;margin-top:12px}.svc li{padding:9px 0;border-bottom:1px solid var(--line);color:#dfe4ee}.svc li::before{content:'✦';color:var(--accent);font-size:.7em;margin-right:10px;vertical-align:.15em}
 .phase{min-height:90vh;display:flex;align-items:center}
 
 @media (max-width:640px){.truth{display:block;overflow-x:auto;white-space:normal}.truth td,.truth th{min-width:120px}.wordlock span{letter-spacing:.32em}}
@@ -265,7 +265,7 @@ section.hero.home{min-height:92vh}
 details{background:rgba(5,7,12,.9);border:1px solid var(--line);margin-top:14px}
 details>summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px;list-style:none}
 details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:'+ ';color:var(--accent)}details[open]>summary::before{content:'− '}
+details>summary::before{content:'▸ ';color:var(--accent)}details[open]>summary::before{content:'▾ '}
 details .tablewrap{padding:0 12px 12px}
 .step{border-top:1px solid var(--line);margin:0;background:transparent;border-left:0;border-right:0;border-bottom:0}
 .step>summary{display:grid;grid-template-columns:30px 1fr;padding:10px 0}
@@ -465,3 +465,35 @@ section.hero .rv{opacity:1;transform:none;filter:none;transition:none;animation:
 section.hero .rv:nth-child(2){animation-delay:.08s}section.hero .rv:nth-child(3){animation-delay:.16s}section.hero .rv:nth-child(4){animation-delay:.24s}
 @keyframes heroin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){section.hero .rv{animation:none}}
+
+/* round 5 (2 Dec 2026): calm reading, WhatsApp, partners page */
+/* text always readable: every reading section sits on a quiet dark band; the 3D shows softly behind */
+main>section:not(.hero):not(.talk){background:linear-gradient(180deg,rgba(5,7,12,0) 0,rgba(5,7,12,.8) 90px,rgba(5,7,12,.8) calc(100% - 90px),rgba(5,7,12,0) 100%)}
+main>section.phase{background:linear-gradient(180deg,rgba(5,7,12,0) 0,rgba(5,7,12,.82) 90px,rgba(5,7,12,.82) calc(100% - 90px),rgba(5,7,12,0) 100%)}
+section.hero .lead,section.hero .note{background:rgba(5,7,12,.42);box-shadow:0 0 40px 30px rgba(5,7,12,.42)}
+/* WhatsApp buttons */
+.wai{width:18px;height:18px;flex:none}
+.btn.wa-btn{border-color:#25d366;color:#c9f7d9}.btn.wa-btn:hover{background:#25d366;color:#05170c}
+.btn.solid.wa-btn{background:#25d366;border-color:#25d366;color:#05170c}.btn.solid.wa-btn:hover{background:#5fe58f}
+.talk{padding:90px 0}
+.talkbox{position:relative;padding:40px;border:1px solid rgba(37,211,102,.35);background:linear-gradient(135deg,rgba(8,20,14,.94),rgba(5,7,12,.94));box-shadow:0 30px 80px -40px rgba(37,211,102,.35)}
+.talkbox h2{margin:8px 0 12px}
+@media (max-width:640px){.talkbox{padding:26px 20px}}
+/* floating WhatsApp: on phones too, compact */
+@media (max-width:760px){.wa{display:flex!important;align-items:center;gap:6px;font-size:12px;padding:10px 12px;border-radius:24px;bottom:14px;right:14px}}
+/* partners page */
+.riskcard,.promise,.ctrl,.engine,.medium,.jobcol{padding:24px}
+.riskcard h3,.promise h3,.engine h3,.jobcol h3{font-size:24px;margin:10px 0 8px}
+.riskcard .ico{color:var(--amb);font-size:22px}.promise .ico{color:var(--accent);font-size:24px}
+.ctrl .slate b{color:var(--accent)}
+.jobn{font:900 64px/1 var(--disp)}
+.gate{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0 10px}
+.gnode{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:150px;padding:18px 16px;border:1px solid var(--line2);background:rgba(5,7,12,.85);text-align:center;font-size:14px}
+.gnode b{font:900 28px/1 var(--disp);color:var(--accent)}
+.gnode.gv{border-color:var(--accent);box-shadow:0 0 40px -10px var(--accent)}.gnode.gv b{font-size:40px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gnode small{font:11px var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.garr{font-size:26px;color:var(--accent)}
+@media (max-width:760px){.gate{flex-direction:column}.garr{transform:rotate(90deg)}}
+body[data-page="partners"]{--g:linear-gradient(100deg,#e6ecff 0%,#a9bdff 45%,#7d8cff 100%)}
+.wa{display:flex;align-items:center;gap:8px;background:#25d366!important;border:0!important;color:#05170c!important;font:600 12px var(--mono)!important;letter-spacing:.12em;padding:11px 15px!important;border-radius:26px;box-shadow:0 10px 30px -8px rgba(37,211,102,.6)}
+.wa:hover{background:#5fe58f!important}
