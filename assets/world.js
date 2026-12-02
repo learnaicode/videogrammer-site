@@ -1,7 +1,7 @@
 /* The Videogrammer universe: one engine, a different world on every page.
    home: the portal and the three timelines · studio: a helix of film frames
    school: a constellation of six films · vai: the film's memory core
-   films: a projector beam onto a screen · lab: the measurement grid.
+   films: two strips of 35mm film turning in the dark · lab: the measurement grid.
    Scroll flies the camera; scroll speed and page jumps drive the lens. */
 (function(){
 const cfg=window.WORLD||{world:'timelines'};
@@ -133,26 +133,35 @@ WORLDS.memory=function(){
       labels.forEach((o,i)=>{const a=o.a+t*0.08;o.l.position.set(Math.cos(a)*19,Math.sin(t*0.3+i)*4,Math.sin(a)*19);});}};
 };
 
-/* Films: a projector beam onto a screen, dust in the light */
+/* Films: two lengths of 35mm film turning slowly through the dark, frames softly exposed,
+   out-of-focus light behind them. Still on arrival: no warp, no bursts, text stays first. */
 WORLDS.theatre=function(){
-  const screen=new THREE.Mesh(new THREE.CylinderGeometry(70,70,26,64,1,true,Math.PI-0.45,0.9),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{t:{value:0}},
-    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 vUv;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-      void main(){vec2 u=vUv;float fl=.94+.06*sin(t*1.3);vec3 c=mix(vec3(.55,.22,.06),vec3(1.,.72,.38),smoothstep(0.,1.,u.y*.8+.2*sin(u.x*3.+t*.3)));
-        c*=fl;float g=h(u*vec2(900.,500.)+floor(t*24.));c+=(g-.5)*.035;
-        float vig=smoothstep(.0,.18,u.x)*smoothstep(1.,.82,u.x)*smoothstep(0.,.15,u.y)*smoothstep(1.,.85,u.y);gl_FragColor=vec4(c*vig*.36,1.);}`}));
-  screen.position.set(0,4,-20);scene.add(screen);
-  const beam=new THREE.Mesh(new THREE.ConeGeometry(16,110,48,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:ADD,side:THREE.DoubleSide,uniforms:{t:{value:0}},
-    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 vUv;uniform float t;void main(){float a=pow(vUv.y,1.4)*.075*(.8+.2*sin(vUv.x*40.+t*3.));gl_FragColor=vec4(vec3(1.,.66,.32)*a,a);}`}));
-  beam.rotation.x=Math.PI/2;beam.position.set(0,5,-35);scene.add(beam);
-  const DN=small?260:520,dp=new Float32Array(DN*3),dv=[];for(let i=0;i<DN;i++){dv.push({u:Math.random(),f:Math.sqrt(Math.random())*0.9,a:Math.random()*6.283,s:0.006+Math.random()*0.01,w:0.15+Math.random()*0.35});}
-  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));const dust=new THREE.Points(dg,new THREE.PointsMaterial({map:glowTex('#ffe2b8'),color:0xffd6a8,size:small?0.5:0.42,sizeAttenuation:true,transparent:true,opacity:.42,blending:ADD,depthWrite:false}));scene.add(dust);
-  const placeDust=(t,dt)=>{const P=dg.attributes.position.array;for(let i=0;i<DN;i++){const q=dv[i];q.u=(q.u+q.s*dt)%1;q.a+=q.w*dt*0.2;const z=18-q.u*100,R=16*(18-z)/110+0.5,r=R*q.f;P[i*3]=Math.cos(q.a)*r;P[i*3+1]=5+Math.sin(q.a)*r;P[i*3+2]=z;}dg.attributes.position.needsUpdate=true;};placeDust(0,0);
-  const proj=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#ff9a3a'),blending:ADD,transparent:true,depthWrite:false}));proj.scale.set(5,5,1);proj.position.set(0,5,46);scene.add(proj);
-  const rows=new THREE.Group();for(let r=0;r<7;r++)for(let s=-9;s<=9;s++){const m=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.6,0.3),new THREE.MeshBasicMaterial({color:0x0b0d13}));m.position.set(s*1.9,-7+r*0.9,6-r*3.2);rows.add(m);}scene.add(rows);
-  return {tint:'#ff7a2f',path:[[0,V(0,2,28),V(0,3,-90)],[0.5,V(0,0.5,0),V(0,4,-90)],[1,V(0,3,-40),V(0,4,-90)]],
-    update(t,dt){screen.material.uniforms.t.value=t;beam.material.uniforms.t.value=t;placeDust(t,dt);}};
+  const VS=`uniform float t,ph,amp;varying vec2 vUv;
+    void main(){vUv=uv;vec3 p=position;float x=p.x;float a=x*.018+t*.06+ph;
+      vec3 q=vec3(x,sin(x*.03+t*.07+ph)*amp,cos(x*.022+t*.05+ph)*amp*1.4);q+=vec3(0.,cos(a),sin(a))*p.y;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`;
+  const FS=`uniform float off,lit;varying vec2 vUv;float h(float n){return fract(sin(n*91.7)*43758.5453);}
+    void main(){float fx=vUv.x*46.+off;float id=floor(fx),f=fract(fx),v=vUv.y;
+      float edge=step(v,.17)+step(.83,v);float sx=fract(fx*4.);
+      float hole=step(.28,sx)*step(sx,.72)*(step(.05,v)*step(v,.12)+step(.88,v)*step(v,.95));
+      float pic=(1.-edge)*smoothstep(.03,.06,f)*smoothstep(.97,.94,f);float r=h(id),py=(v-.17)/.66;
+      vec3 tone=mix(vec3(1.,.55,.22),vec3(.45,.58,1.),step(.72,r));
+      float shape=.35+.65*smoothstep(.1,.9,py*(.5+.5*r)+.25*sin(f*3.1+id*1.7));
+      vec3 c=vec3(.035,.026,.02)+pic*tone*shape*(.15+.12*r)*lit+edge*(1.-hole)*vec3(.09,.065,.04)+hole*vec3(.2,.15,.1);
+      float ends=smoothstep(0.,.12,vUv.x)*smoothstep(1.,.88,vUv.x);gl_FragColor=vec4(c,ends*.92);}`;
+  const strips=[];
+  const strip=(len,w,pos,ph,amp,lit,spd)=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+      uniforms:{t:{value:0},ph:{value:ph},amp:{value:amp},off:{value:0},lit:{value:lit}},vertexShader:VS,fragmentShader:FS});
+    const g=new THREE.PlaneGeometry(len,w,small?220:420,1);const mesh=new THREE.Mesh(g,m);mesh.position.copy(pos);mesh.frustumCulled=false;scene.add(mesh);strips.push({m,spd});};
+  strip(260,4.2,V(0,1,-34),0,5,1,0.10);
+  strip(300,3.2,V(10,-9,-70),2.1,7,0.6,-0.07);
+  const bk=[],bt=[glowTex('#ffb070'),glowTex('#8fa6ff')];for(let i=0;i<(small?16:34);i++){
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:bt[i%5===0?1:0],transparent:true,depthWrite:false,blending:ADD,opacity:0}));
+    const sc=3+Math.random()*7;s.scale.set(sc,sc,1);s.position.set((Math.random()-.5)*140,(Math.random()-.5)*50,-60-Math.random()*60);
+    scene.add(s);bk.push({s,o:.035+Math.random()*.06,p:Math.random()*6.28,v:.4+Math.random()*.8});}
+  return {tint:'#ff9a4a',still:true,path:[[0,V(0,0,18),V(0,0,-40)],[1,V(0,-3,6),V(0,-2,-40)]],
+    update(t,dt,warp,p){strips.forEach(o=>{o.m.uniforms.t.value=t;o.m.uniforms.off.value=t*o.spd+p*6;});
+      bk.forEach(o=>{o.s.material.opacity=o.o*(.6+.4*Math.sin(t*.25*o.v+o.p));o.s.position.x+=dt*.25*o.v;if(o.s.position.x>75)o.s.position.x=-75;});}};
 };
 
 /* Research: an observatory that measures. Rings of an armillary sphere turn around a crystal core;
@@ -214,14 +223,15 @@ if(!small&&THREE.EffectComposer&&THREE.RenderPass&&THREE.UnrealBloomPass&&THREE.
 
 function prog(){const h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.min(1,Math.max(0,scrollY/h)):0;}
 function at(p){let i=0;while(i<path.length-2&&p>path[i+1][0])i++;const a=path[i],b=path[i+1];const t=Math.min(1,Math.max(0,(p-a[0])/((b[0]-a[0])||1)));const e=t*t*(3-2*t);return [a[1].clone().lerp(b[1],e),a[2].clone().lerp(b[2],e)];}
-let lastY=scrollY,vel=0,warp=0,kick=motion&&!sessionStorage.getItem('vg-first')?0:(motion?1.1:0);sessionStorage.setItem('vg-first','1');
+const STILL=!!W.still;
+let lastY=scrollY,vel=0,warp=0,kick=STILL||!motion||!sessionStorage.getItem('vg-first')?0:1.1;sessionStorage.setItem('vg-first','1');
 const curTint=new THREE.Color(W.tint);
-window.WORLD_KICK=v=>{kick=Math.max(kick,v||0.8);};
+window.WORLD_KICK=v=>{if(!STILL)kick=Math.max(kick,v||0.8);};
 let crossed=false;const hud=document.getElementById('hud');const clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);
   const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime,p=prog();
   const dy=scrollY-lastY;lastY=scrollY;vel=vel*0.85+Math.abs(dy)*0.15;
-  const target=motion?(cfg.tunnel?0:Math.min(1,vel/55)*0.25)+kick:0;warp+=(target-warp)*0.12;kick*=Math.pow(0.12,dt);
+  const target=motion&&!STILL?(cfg.tunnel?0:Math.min(1,vel/55)*0.25)+kick:0;warp+=(target-warp)*0.12;kick*=Math.pow(0.12,dt);
   const [pos,lk]=at(p);const sway=motion?V(Math.sin(t*.3)*.25,Math.cos(t*.23)*.15,0):V(0,0,0);
   cam.position.lerp(pos.add(sway),motion?0.09:1);look.lerp(lk,motion?0.09:1);cam.lookAt(look);cam.fov=60+warp*30;cam.updateProjectionMatrix();
   if(cfg.world==='timelines'&&hud&&!cfg.tunnel){if(!crossed&&p>0.09&&p<0.16){crossed=true;hud.classList.add('on');kick=0.9;setTimeout(()=>hud.classList.remove('on'),1300);}if(p<0.05)crossed=false;}
